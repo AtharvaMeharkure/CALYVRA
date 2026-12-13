@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CALYVRA — Maison de Parfum</title>
+  <meta name="description" content="A scrolling perfume house website for CALYVRA with four fragrances: Gilded Queen, Royal Aura, Velvet Joker and Aqua Mystique.">
+  <meta property="og:title" content="CALYVRA — Maison de Parfum">
+  <meta property="og:description" content="Four eaux de parfum. Pick your card. Gilded Queen, Royal Aura, Velvet Joker, and Aqua Mystique.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/logo.webp">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500;1,9..144,800&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#0c0809',
+            ink: '#f3e7d3',
+            ox: '#e2bd72',
+            gold: '#c9a04e',
+            wine: '#6e1a1e',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Manrope', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+  <div id="bg"><div></div></div>
+
+  <header class="flex items-center justify-between">
+    <img src="images/logo.webp" alt="CALYVRA" class="h-16 w-auto">
+    <button id="bag" class="hover:border-gold transition-colors">Bag (0)</button>
+  </header>
+
+  <div id="traveller"></div>
+  <dialog id="cart" aria-label="Shopping bag"></dialog>
+  <dialog id="info-modal" aria-label="Store information"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <section id="home">
+    <h1>Four eaux de parfum. Pick your card.</h1>
+    <svg id="seal" viewBox="0 0 600 600" aria-hidden="true">
+      <circle cx="300" cy="300" r="290" stroke="#c9a04e" stroke-width="6" stroke-dasharray="3 14" />
+      <g id="ring">
+        <path id="p" d="M300 60a240 240 0 1 1-.1 0" fill="none" />
+        <text><textPath href="#p" textLength="1490">WE WAIT · WE DISTIL · WE REMEMBER · WE WAIT · WE DISTIL ·</textPath></text>
+      </g>
+    </svg>
+    <div class="slot" id="s0"></div>
+    <div id="roll"></div>
+    <div id="name" aria-live="polite">
+      <h2></h2>
+      <p class="mt-1 tracking-wide"></p>
+    </div>
+    <div id="ctl">
+      <button data-go="-1" aria-label="Previous scent">←</button>
+      <button id="view">Discover this scent</button>
+      <button data-go="1" aria-label="Next scent">→</button>
+    </div>
+  </section>
+
+  <section id="product">
+    <h2 class="big"></h2>
+    <div class="slot" id="s1"></div>
+    <img id="photo" alt="">
+    <div class="story">
+      <p class="serif" id="line"></p>
+      <p id="desc"></p>
+      <p class="mt-3.5">Our semi-premium range</p>
+      <div id="sizes"></div>
+      <p class="my-3"><button class="solid add">Add to bag</button></p>
+    </div>
+  </section>
+
+  <section id="notes">
+    <div>
+      <h2>Three movements, one signature.</h2>
+      <h3>Top notes, first fifteen minutes</h3>
+      <p class="serif" id="n0"></p>
+    </div>
+    <div class="slot" id="s2"></div>
+    <div id="right">
+      <h3>Heart notes, from the first hour</h3>
+      <p class="serif" id="n1"></p>
+      <h3>Base notes, what stays on the skin</h3>
+      <p class="serif" id="n2"></p>
+    </div>
+  </section>
+
+  <section id="more">
+    <h2>The collection</h2>
+    <div id="cards"></div>
+  </section>
+
+  <footer class="flex flex-col items-center">
+    <p class="text-sm text-ink/80">CALYVRA, founded by Atharva Meharkure.</p>
+    <nav class="flex flex-wrap justify-center gap-3 mt-4 text-xs" aria-label="Store policies">
+      <button data-policy="shipping" class="border-gold/40 py-2 px-4">Shipping</button>
+      <button data-policy="refunds" class="border-gold/40 py-2 px-4">Returns &amp; Refunds</button>
+      <button data-policy="privacy" class="border-gold/40 py-2 px-4">Privacy &amp; Terms</button>
+      <button data-policy="contact" class="border-gold/40 py-2 px-4">Contact</button>
+    </nav>
+    <img src="images/logo.webp" alt="CALYVRA Eau de Parfum" class="my-8 w-[min(520px,80%)]">
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
