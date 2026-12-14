@@ -76,13 +76,18 @@ h3,
   min-height: 600px;
   overflow: hidden;
   touch-action: pan-y;
+  overscroll-behavior-x: contain;
   user-select: none;
   cursor: grab;
 }
 
+#home:active {
+  cursor: grabbing;
+}
+
 #s0 {
   left: calc(50% - 105px);
-  top: 24%;
+  top: 20%;
   width: 210px;
 }
 
@@ -179,8 +184,40 @@ h3,
   }
 }
 
+@keyframes calyvraFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes calyvraSlowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.calyvra-reveal {
+  animation: calyvraFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.calyvra-spin {
+  animation: calyvraSlowSpin 48s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .calyvra-reveal,
+  .calyvra-spin {
+    animation: none;
   }
 }

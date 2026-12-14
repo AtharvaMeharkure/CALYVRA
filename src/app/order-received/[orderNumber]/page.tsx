@@ -106,7 +106,15 @@ export default async function OrderReceivedPage({
 
         <OrderReceiptActions
           orderNumber={order.orderNumber}
+          customerName={order.customerName}
+          customerPhone={order.customerPhone}
+          city={order.city}
+          pinCode={order.pinCode}
+          subtotal={order.subtotal}
+          shipping={order.shipping}
           total={order.total}
+          supportEmail={process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'care@calyvra.in'}
+          whatsappNumber={process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}
           items={order.items}
         />
       </div>

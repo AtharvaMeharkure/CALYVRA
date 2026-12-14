@@ -9,6 +9,18 @@ export function Footer() {
         aria-label="Store links"
       >
         <Link
+          href="/about"
+          className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a04e]/40 px-4 py-2 hover:border-[#c9a04e] transition-colors"
+        >
+          About Us
+        </Link>
+        <Link
+          href="/contact"
+          className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a04e]/40 px-4 py-2 hover:border-[#c9a04e] transition-colors"
+        >
+          Contact Us
+        </Link>
+        <Link
           href="/track"
           className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a04e]/40 px-4 py-2 hover:border-[#c9a04e] transition-colors"
         >

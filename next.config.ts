@@ -27,6 +27,13 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  webpack(config, { dev }) {
+    if (dev) {
+      // Avoid Windows ENOENT rename warnings in .next/cache/webpack during dev
+      config.cache = { type: 'memory' };
+    }
+    return config;
+  },
   async headers() {
     return [
       {

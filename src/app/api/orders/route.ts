@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { checkRateLimit } from '@/lib/auth';
-import { isValidSlug, sanitizeText } from '@/lib/sanitize';
+import { sendOrderEmails } from '@/lib/mailer';
+import { isNagpurDelivery, isValidSlug, sanitizeText } from '@/lib/sanitize';
 import { createServerOrder } from '@/lib/store';
 
 export async function POST(req: NextRequest) {
@@ -46,6 +47,15 @@ export async function POST(req: NextRequest) {
     if (!/^\d{6}$/.test(pinCode)) {
       return NextResponse.json({ error: 'Enter a valid 6-digit PIN code.' }, { status: 400 });
     }
+    if (!isNagpurDelivery(city, pinCode)) {
+      return NextResponse.json(
+        {
+          error:
+            'Sorry, we are not available here — currently we deliver only in Nagpur (PIN 440xxx / 441xxx).',
+        },
+        { status: 400 }
+      );
+    }
     if (items.length === 0 || items.length > 20) {
       return NextResponse.json({ error: 'Invalid bag items.' }, { status: 400 });
     }
@@ -72,7 +82,21 @@ export async function POST(req: NextRequest) {
       items: sanitizedItems,
     });
 
-    return NextResponse.json({ order }, { status: 201 });
+    const emailStatus = await sendOrderEmails(order).catch((err) => {
+      console.error('[CALYVRA mailer] Failed to send order emails:', err);
+      return { ownerSent: false, customerSent: false, reason: 'SMTP send error' };
+    });
+
+    const webhookUrl = process.env.ORDER_WEBHOOK_URL?.trim();
+    if (webhookUrl) {
+      fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(order),
+      }).catch(() => {});
+    }
+
+    return NextResponse.json({ order, emailStatus }, { status: 201 });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Unable to place order.';
     return NextResponse.json({ error: message }, { status: 400 });

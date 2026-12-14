@@ -3,7 +3,7 @@ import { PRODUCTS } from '@/data/products';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-  const staticRoutes = ['', '/track', '/contact', '/shipping', '/refund', '/privacy', '/terms'];
+  const staticRoutes = ['', '/about', '/track', '/contact', '/shipping', '/refund', '/privacy', '/terms'];
 
   return [
     ...staticRoutes.map((route) => ({

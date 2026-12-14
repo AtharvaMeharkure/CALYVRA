@@ -6,10 +6,10 @@ import {
   useRef,
   useState,
   type PointerEvent,
-  type WheelEvent,
 } from 'react';
 import { type Product } from '@/data/products';
 import { useBag } from './BagContext';
+import { BrandHero } from './BrandHero';
 import { Carousel } from './Carousel';
 import { Collection } from './Collection';
 import { Notes } from './Notes';
@@ -36,7 +36,6 @@ export function StorefrontExperience({ products }: StorefrontExperienceProps) {
     u: 0,
     target: 0,
     sy: 0,
-    rolled: 0,
     last: 0,
     cur: 0,
     drag: null as { x: number; t: number; px: number; v: number } | null,
@@ -75,6 +74,7 @@ export function StorefrontExperience({ products }: StorefrontExperienceProps) {
     const state = animRef.current;
     state.sy = window.scrollY;
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const homeEl = document.getElementById('home');
 
     const getBox = (el: HTMLElement | null) => {
       if (!el) return { x: 0, y: 0, w: 0, h: 0, top: 0 };
@@ -89,18 +89,22 @@ export function StorefrontExperience({ products }: StorefrontExperienceProps) {
       };
     };
 
+    let homeTop = homeEl?.offsetTop ?? 0;
     let rafId = 0;
+
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - state.last) / 1000 || 0.016);
       state.last = now;
       const ease = (rate: number) => (calm ? 1 : 1 - Math.exp(-rate * dt));
 
-      state.u += (state.target - state.u) * ease(7);
+      state.u += (state.target - state.u) * ease(4.5);
+      if (Math.abs(state.target - state.u) < 0.0002) state.u = state.target;
+
       state.sy += (window.scrollY - state.sy) * ease(12);
-      if (Math.abs(window.scrollY - state.sy) < 0.5) state.sy = window.scrollY;
+      if (Math.abs(window.scrollY - state.sy) < 0.4) state.sy = window.scrollY;
 
       const k = [s0Ref.current, s1Ref.current, s2Ref.current, dockRef.current].map(getBox);
-      const atTop = state.sy < 2;
+      const atTop = state.sy <= homeTop + 4;
       const a0 = k[0];
       const gap = Math.min(window.innerWidth * 0.27, 360);
 
@@ -110,12 +114,19 @@ export function StorefrontExperience({ products }: StorefrontExperienceProps) {
           const d = mod(i - state.u + 2) - 2;
           const ad = Math.abs(d);
           const opacity =
-            !atTop && i === state.cur ? 0 : Math.max(0, Math.min(1, (2 - ad) * 2));
-          const phase = now * 0.0018 + i * 1.55;
-          const swirlX = calm ? 0 : Math.cos(phase) * 7;
-          const swirlY = calm ? 0 : Math.sin(phase * 1.25) * 9 - Math.sin(ad * Math.PI) * 14;
-          const swirlRot = calm ? 0 : Math.sin(phase) * 2.5 + Math.sin(d * Math.PI) * 8;
-          el.style.cssText = `left:${a0.x}px;top:${a0.y}px;width:${a0.w}px;height:${a0.h}px;transform:translate(${d * gap + swirlX}px,${-d * window.innerHeight * 0.09 + swirlY}px) scale(${1 - Math.min(ad, 2) * 0.24}) rotate(${d * 6 + swirlRot}deg);opacity:${opacity};z-index:${ad < 0.5 ? 3 : 2}`;
+            !atTop && i === state.cur ? 0 : Math.max(0, Math.min(1, (2 - ad) * 1.6));
+          const swirlY = calm ? 0 : -Math.sin(Math.min(ad, 1) * Math.PI) * 22;
+          const swirlRot = calm ? 0 : Math.sin(d * Math.PI) * 7;
+          const scale = 1 - Math.min(ad, 2) * 0.22;
+          const bright = 1 - Math.min(ad, 1.5) * 0.22;
+          el.style.left = `${a0.x}px`;
+          el.style.top = `${a0.y}px`;
+          el.style.width = `${a0.w}px`;
+          el.style.height = `${a0.h}px`;
+          el.style.transform = `translate3d(${d * gap}px,${-d * window.innerHeight * 0.08 + swirlY}px,0) scale(${scale}) rotate(${d * 6 + swirlRot}deg)`;
+          el.style.opacity = String(opacity);
+          el.style.filter = `brightness(${bright})`;
+          el.style.zIndex = ad < 0.5 ? '3' : '2';
         });
       }
 
@@ -129,24 +140,42 @@ export function StorefrontExperience({ products }: StorefrontExperienceProps) {
       const y = state.sy >= k[3].top ? k[3].top + k[3].y : window.scrollY + lerp('y');
 
       if (travellerRef.current) {
-        travellerRef.current.style.cssText = `opacity:${atTop ? 0 : 1};width:${lerp('w')}px;height:${lerp('h')}px;transform:translate(${lerp('x')}px,${y}px) rotate(${Math.sin(t * Math.PI) * (idx % 2 ? -14 : 14)}deg)`;
+        travellerRef.current.style.opacity = atTop ? '0' : '1';
+        travellerRef.current.style.width = `${lerp('w')}px`;
+        travellerRef.current.style.height = `${lerp('h')}px`;
+        travellerRef.current.style.transform = `translate3d(${lerp('x')}px,${y}px,0) rotate(${Math.sin(t * Math.PI) * (idx % 2 ? -14 : 14)}deg)`;
       }
 
       rafId = requestAnimationFrame(frame);
     };
 
     const stand = () => {
+      homeTop = homeEl?.offsetTop ?? 0;
       const el = s0Ref.current;
       if (!el) return;
-      const s = Math.max(window.innerWidth / 1344, window.innerHeight / 756);
-      el.style.top = `${window.innerHeight / 2 + 756 * 0.265 * s - el.offsetHeight}px`;
+      const idealTop = window.innerHeight * 0.43 - el.offsetHeight / 2;
+      el.style.top = `${Math.max(130, idealTop)}px`;
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (window.scrollY < 200) {
+      if (Math.abs(window.scrollY - homeTop) < window.innerHeight * 0.6) {
         if (e.key === 'ArrowLeft') go(-1);
         if (e.key === 'ArrowRight') go(1);
       }
+    };
+
+    // Non-passive wheel listener so horizontal trackpad/Shift+wheel scrolls the carousel cleanly
+    const onWheel = (e: globalThis.WheelEvent) => {
+      if (e.ctrlKey) return;
+      const dx = e.shiftKey && Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      const dy = e.shiftKey ? 0 : e.deltaY;
+      if (Math.abs(dx) <= Math.abs(dy) || Math.abs(dx) < 1) return;
+
+      e.preventDefault();
+      const step = (dx * (e.deltaMode ? 32 : 1)) / 260;
+      aim(state.target + step);
+      clearTimeout(state.snapTimer);
+      state.snapTimer = setTimeout(() => go(0), 140);
     };
 
     const onPointerMove = (e: globalThis.PointerEvent) => {
@@ -156,21 +185,25 @@ export function StorefrontExperience({ products }: StorefrontExperienceProps) {
       if (Math.abs(dx) > 6) state.moved = true;
       drag.v = e.clientX - drag.px;
       drag.px = e.clientX;
-      if (state.moved) aim(drag.t - dx / 240);
+      if (state.moved) aim(drag.t - dx / 220);
     };
 
     const onPointerUp = () => {
       if (state.drag && state.moved) {
         aim(
           Math.round(
-            state.target - Math.max(-1.5, Math.min(1.5, state.drag.v / 30))
+            state.target - Math.max(-1.5, Math.min(1.5, state.drag.v / 28))
           )
         );
       }
       state.drag = null;
+      setTimeout(() => {
+        state.moved = false;
+      }, 0);
     };
 
     stand();
+    homeEl?.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('resize', stand);
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('pointermove', onPointerMove);
@@ -180,6 +213,8 @@ export function StorefrontExperience({ products }: StorefrontExperienceProps) {
 
     return () => {
       cancelAnimationFrame(rafId);
+      clearTimeout(state.snapTimer);
+      homeEl?.removeEventListener('wheel', onWheel);
       window.removeEventListener('resize', stand);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('pointermove', onPointerMove);
@@ -188,24 +223,9 @@ export function StorefrontExperience({ products }: StorefrontExperienceProps) {
     };
   }, [aim, go, mod]);
 
-  const handleWheel = (e: WheelEvent<HTMLElement>) => {
-    if (window.scrollY > 5 || e.ctrlKey) return;
-    const side = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-    let d = ((side ? e.deltaX : e.deltaY) * (e.deltaMode ? 32 : 1)) / 320;
-    const state = animRef.current;
-    if (!side) {
-      const n = Math.max(0, Math.min(3, state.rolled + d));
-      d = n - state.rolled;
-      state.rolled = n;
-      if (!d) return;
-    }
-    e.preventDefault();
-    aim(state.target + d);
-    clearTimeout(state.snapTimer);
-    state.snapTimer = setTimeout(() => go(0), 160);
-  };
-
   const handlePointerDown = (e: PointerEvent<HTMLElement>) => {
+    const targetEl = e.target as HTMLElement;
+    if (targetEl.closest('#ctl') || targetEl.closest('[role="tablist"]')) return;
     animRef.current.drag = {
       x: e.clientX,
       t: animRef.current.target,
@@ -220,6 +240,11 @@ export function StorefrontExperience({ products }: StorefrontExperienceProps) {
 
   return (
     <>
+      <BrandHero
+        onDiscover={() =>
+          document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' })
+        }
+      />
       <TravellingBottle product={currentProduct} travellerRef={travellerRef} />
       <Carousel
         products={products}
@@ -231,8 +256,16 @@ export function StorefrontExperience({ products }: StorefrontExperienceProps) {
         onSelectIndex={(i) => {
           if (!animRef.current.moved) near(i);
         }}
-        onDiscover={() => document.getElementById('product')?.scrollIntoView()}
-        onWheel={handleWheel}
+        onDiscover={() =>
+          document.getElementById('product')?.scrollIntoView({ behavior: 'smooth' })
+        }
+        onQuickAdd={() => {
+          const quickVariant =
+            currentProduct.sizes.find((s) => s.ml === 20) || currentProduct.sizes[0];
+          if (quickVariant && quickVariant.stock > 0) {
+            addItem(currentProduct.slug, quickVariant.ml, 1);
+          }
+        }}
         onPointerDown={handlePointerDown}
       />
       <ProductStory
@@ -249,7 +282,7 @@ export function StorefrontExperience({ products }: StorefrontExperienceProps) {
         dockRef={dockRef}
         onPickProduct={(i) => {
           if (i !== cur) near(i);
-          document.getElementById('product')?.scrollIntoView();
+          document.getElementById('product')?.scrollIntoView({ behavior: 'smooth' });
         }}
       />
     </>

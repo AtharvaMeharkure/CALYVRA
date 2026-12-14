@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { SHIPPING_CONFIG, formatINR, getFullName } from '@/data/products';
+import { isNagpurDelivery } from '@/lib/sanitize';
 import { useBag } from './BagContext';
 
 type BagView = 'bag' | 'checkout' | 'confirmed';
@@ -82,6 +83,9 @@ export function Bag() {
     }
     if (!/^\d{6}$/.test(trimmedPin)) {
       return setError('Please enter a valid 6-digit PIN code.');
+    }
+    if (!isNagpurDelivery(trimmedCity, trimmedPin)) {
+      return setError('Sorry, we are not available here — currently we deliver only in Nagpur (PIN 440xxx / 441xxx).');
     }
 
     setSubmitting(true);
@@ -229,7 +233,7 @@ export function Bag() {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Email address (optional)"
+            placeholder="Email address (for confirmation email)"
             autoComplete="email"
             className="w-full rounded-lg border border-[#c9a04e]/60 bg-[#0c0809] p-3 text-[#f3e7d3]"
           />
@@ -269,8 +273,13 @@ export function Bag() {
             />
           </div>
 
-          <div className="rounded-lg border border-[#c9a04e]/30 bg-[#0c0809] p-3 text-xs opacity-90">
-            Payment Method: <b className="text-[#e2bd72]">Cash on Delivery (COD)</b>
+          <div className="rounded-lg border border-[#c9a04e]/30 bg-[#0c0809] p-3 text-xs opacity-90 space-y-1">
+            <p>
+              Delivery Area: <b className="text-[#e2bd72]">Nagpur Only (PIN 440xxx / 441xxx)</b>
+            </p>
+            <p>
+              Payment Method: <b className="text-[#e2bd72]">Cash on Delivery (COD)</b>
+            </p>
           </div>
 
           {error && (

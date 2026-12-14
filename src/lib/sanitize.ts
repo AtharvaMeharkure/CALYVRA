@@ -44,3 +44,14 @@ export type AllowedOrderStatus = (typeof ALLOWED_ORDER_STATUSES)[number];
 export function isValidOrderStatus(value: string): value is AllowedOrderStatus {
   return (ALLOWED_ORDER_STATUSES as readonly string[]).includes(value);
 }
+
+/**
+ * Checks whether the delivery city and PIN code are within Nagpur (440xxx / 441xxx).
+ */
+export function isNagpurDelivery(city: string, pinCode: string): boolean {
+  const normalizedCity = city.trim().toLowerCase();
+  const normalizedPin = pinCode.trim();
+  const isNagpurCity = normalizedCity === 'nagpur' || normalizedCity === 'nagpur city';
+  const isNagpurPin = /^44[01]\d{3}$/.test(normalizedPin);
+  return isNagpurCity && isNagpurPin;
+}

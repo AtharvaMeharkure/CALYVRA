@@ -15,9 +15,21 @@ export function Header() {
       }}
     >
       <Link href="/" className="inline-flex items-center" aria-label="CALYVRA Home">
-        <img src="/images/logo.webp" alt="CALYVRA" className="h-14 sm:h-16 w-auto" />
+        <img src="/images/logo.webp" alt="CALYVRA" className="h-12 sm:h-16 w-auto" />
       </Link>
-      <div className="flex items-center gap-3">
+      <nav className="flex items-center gap-2 sm:gap-3" aria-label="Main navigation">
+        <Link
+          href="/about"
+          className="hidden md:inline-flex min-h-[44px] items-center rounded-full border border-[#e2bd72]/40 px-4 py-2 text-xs font-bold text-[#f3e7d3] hover:border-[#c9a04e] transition-colors"
+        >
+          About Us
+        </Link>
+        <Link
+          href="/contact"
+          className="hidden md:inline-flex min-h-[44px] items-center rounded-full border border-[#e2bd72]/40 px-4 py-2 text-xs font-bold text-[#f3e7d3] hover:border-[#c9a04e] transition-colors"
+        >
+          Contact Us
+        </Link>
         <Link
           href="/track"
           className="hidden sm:inline-flex min-h-[44px] items-center rounded-full border border-[#e2bd72]/50 px-4 py-2 text-xs font-bold text-[#f3e7d3] hover:border-[#c9a04e] transition-colors"
@@ -32,7 +44,7 @@ export function Header() {
         >
           Bag ({totalCount})
         </button>
-      </div>
+      </nav>
     </header>
   );
 }
