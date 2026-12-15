@@ -115,6 +115,9 @@ export function StorefrontExperience({ products }: StorefrontExperienceProps) {
           const ad = Math.abs(d);
           const opacity =
             !atTop && i === state.cur ? 0 : Math.max(0, Math.min(1, (2 - ad) * 1.6));
+          const sideWeight = calm ? 0 : Math.min(ad, 1);
+          const floatY = sideWeight * Math.sin(now * 0.0022 + i * 1.7) * 9;
+          const floatRot = sideWeight * Math.cos(now * 0.0018 + i * 1.7) * 2.5;
           const swirlY = calm ? 0 : -Math.sin(Math.min(ad, 1) * Math.PI) * 22;
           const swirlRot = calm ? 0 : Math.sin(d * Math.PI) * 7;
           const scale = 1 - Math.min(ad, 2) * 0.22;
@@ -123,7 +126,7 @@ export function StorefrontExperience({ products }: StorefrontExperienceProps) {
           el.style.top = `${a0.y}px`;
           el.style.width = `${a0.w}px`;
           el.style.height = `${a0.h}px`;
-          el.style.transform = `translate3d(${d * gap}px,${-d * window.innerHeight * 0.08 + swirlY}px,0) scale(${scale}) rotate(${d * 6 + swirlRot}deg)`;
+          el.style.transform = `translate3d(${d * gap}px,${-d * window.innerHeight * 0.08 + swirlY + floatY}px,0) scale(${scale}) rotate(${d * 6 + swirlRot + floatRot}deg)`;
           el.style.opacity = String(opacity);
           el.style.filter = `brightness(${bright})`;
           el.style.zIndex = ad < 0.5 ? '3' : '2';

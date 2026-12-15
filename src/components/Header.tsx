@@ -15,7 +15,7 @@ export function Header() {
       }}
     >
       <Link href="/" className="inline-flex items-center" aria-label="CALYVRA Home">
-        <img src="/images/logo.webp" alt="CALYVRA" className="h-12 sm:h-16 w-auto" />
+        <img src="/images/logo.webp" alt="CALYVRA" className="h-16 sm:h-24 w-auto" />
       </Link>
       <nav className="flex items-center gap-2 sm:gap-3" aria-label="Main navigation">
         <Link

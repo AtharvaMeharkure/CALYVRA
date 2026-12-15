@@ -1,7 +1,7 @@
 'use client';
 
 import { type PointerEventHandler, type RefObject } from 'react';
-import { formatINR, getFullName, type Product } from '@/data/products';
+import { getFullName, type Product } from '@/data/products';
 
 interface CarouselProps {
   products: Product[];
@@ -36,10 +36,7 @@ export function Carousel({
       className="calyvra-section"
       onPointerDown={onPointerDown}
     >
-      <div className="relative z-[3] flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="max-w-[14em] text-[clamp(1.5rem,2.6vw,2.4rem)]">
-          Four eaux de parfum. Pick your card.
-        </h2>
+      <div className="relative z-[3] flex items-center justify-end">
         <span className="text-xs uppercase tracking-[0.2em] text-[#d9a441]/85">
           {currentIndex + 1} / {products.length}
         </span>
@@ -73,13 +70,14 @@ export function Carousel({
         aria-live="polite"
         className="pointer-events-none absolute right-0 bottom-[104px] left-0 z-[3] text-center text-[#f8efe6] [text-shadow:0_2px_12px_#000]"
       >
-        <h2 className="text-[clamp(2rem,5vw,3.6rem)] font-extrabold italic">
-          {getFullName(product)}
-        </h2>
-        <p className="mt-1 text-xs sm:text-sm tracking-[0.18em] uppercase text-[#e2bd72]">
-          {product.cardTitle}
-          {defaultVariant ? ` · ${defaultVariant.ml} ml ${formatINR(defaultVariant.price)}` : ''}
-        </p>
+        <div key={product.slug} className="calyvra-reveal">
+          <h2 className="text-[clamp(2rem,5vw,3.6rem)] font-extrabold italic">
+            {getFullName(product)}
+          </h2>
+          <p className="mt-1 text-xs sm:text-sm tracking-[0.18em] uppercase text-[#e2bd72]">
+            {product.cardTitle}
+          </p>
+        </div>
       </div>
 
       {/* Carousel dots */}
@@ -98,11 +96,10 @@ export function Carousel({
               aria-selected={active}
               aria-label={getFullName(p)}
               onClick={() => onSelectIndex(i)}
-              className={`h-2 rounded-full transition-all cursor-pointer ${
-                active
-                  ? 'w-7 bg-[#e2bd72]'
-                  : 'w-2 bg-[#c9a04e]/40 hover:bg-[#c9a04e]/75'
-              }`}
+              className={`h-2 rounded-full transition-all cursor-pointer ${active
+                ? 'w-7 bg-[#e2bd72]'
+                : 'w-2 bg-[#c9a04e]/40 hover:bg-[#c9a04e]/75'
+                }`}
             />
           );
         })}

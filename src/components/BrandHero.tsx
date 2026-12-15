@@ -17,12 +17,12 @@ export function BrandHero({ onDiscover }: BrandHeroProps) {
   return (
     <section
       id="brand-hero"
-      className="calyvra-section flex flex-col items-center justify-center text-center overflow-hidden"
+      className="group calyvra-section flex flex-col items-center justify-center text-center overflow-hidden"
     >
-      {/* Ambient radial gold glow */}
+      {/* Ambient radial red-tinted glow in the middle of the crest circle */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[min(560px,85vw)] w-[min(560px,85vw)] rounded-full bg-[radial-gradient(circle,rgba(201,160,78,0.16)_0%,rgba(110,26,30,0.08)_42%,transparent_72%)]"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[min(560px,85vw)] w-[min(560px,85vw)] rounded-full bg-[radial-gradient(circle,rgba(128,24,30,0.38)_0%,rgba(110,26,30,0.22)_32%,rgba(201,160,78,0.10)_54%,transparent_74%)] transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100 opacity-90"
       />
 
       {/* Subtle rotating crest ring */}
@@ -69,15 +69,8 @@ export function BrandHero({ onDiscover }: BrandHeroProps) {
           aria-hidden="true"
         />
 
-        <h1
-          style={{ animationDelay: '200ms' }}
-          className="calyvra-reveal text-[clamp(1.75rem,3.8vw,3.1rem)] text-[#f3e7d3]"
-        >
-          Four eaux de parfum crafted to linger.
-        </h1>
-
         <p
-          style={{ animationDelay: '260ms' }}
+          style={{ animationDelay: '220ms' }}
           className="calyvra-reveal max-w-md text-sm sm:text-base text-[#f3e7d3]/80 leading-relaxed"
         >
           We wait. We distil. We remember. Choose your card from our signature quartet in 10 ml, 20 ml, and 60 ml editions.

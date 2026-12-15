@@ -2,7 +2,12 @@ import Link from 'next/link';
 
 export function Footer() {
   return (
-    <footer className="flex flex-col items-center overflow-hidden px-[5vw] pt-16 pb-8 text-center">
+    <footer className="flex flex-col items-center overflow-hidden px-[5vw] pt-16 pb-10 text-center">
+      <img
+        src="/images/logo.webp"
+        alt="CALYVRA Eau de Parfum"
+        className="mb-6 w-[min(480px,78%)]"
+      />
       <p className="text-sm text-[#f3e7d3]/85">CALYVRA, founded by Atharva Meharkure.</p>
       <nav
         className="mt-5 flex flex-wrap justify-center gap-3 text-xs"
@@ -51,23 +56,12 @@ export function Footer() {
           Terms
         </Link>
         <Link
-          href="/contact"
-          className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a04e]/40 px-4 py-2 hover:border-[#c9a04e] transition-colors"
-        >
-          Contact
-        </Link>
-        <Link
           href="/admin"
           className="inline-flex min-h-[44px] items-center rounded-full border border-[#c9a04e]/40 px-4 py-2 hover:border-[#c9a04e] transition-colors opacity-75 hover:opacity-100"
         >
           Admin
         </Link>
       </nav>
-      <img
-        src="/images/logo.webp"
-        alt="CALYVRA Eau de Parfum"
-        className="my-8 w-[min(520px,80%)]"
-      />
     </footer>
   );
 }
