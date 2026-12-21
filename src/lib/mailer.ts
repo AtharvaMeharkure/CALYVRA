@@ -10,7 +10,7 @@ function escapeHtml(str: string): string {
 
 function getTransporter() {
   const user = process.env.SMTP_USER?.trim();
-  const pass = process.env.SMTP_PASS?.trim();
+  const pass = process.env.SMTP_PASS?.replace(/\s+/g, '');
   if (!user || !pass) return null;
 
   const host = process.env.SMTP_HOST?.trim() || 'smtp.gmail.com';

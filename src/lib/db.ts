@@ -9,12 +9,32 @@ let initPromise: Promise<void> | null = null;
 function getClient(): Client {
   if (clientInstance) return clientInstance;
 
-  const url = process.env.DATABASE_URL?.trim() || 'file:.data/calyvra.db';
+  let url = process.env.DATABASE_URL?.trim();
+  if (!url) {
+    const isServerless =
+      Boolean(process.env.VERCEL || process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME) ||
+      process.cwd().startsWith('/var/task');
+    url = isServerless ? 'file:/tmp/calyvra.db' : 'file:.data/calyvra.db';
+  }
+
   if (url.startsWith('file:')) {
     const filePath = url.slice(5);
-    const dir = path.dirname(path.resolve(process.cwd(), filePath));
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
+    const resolved = path.isAbsolute(filePath)
+      ? filePath
+      : path.resolve(process.cwd(), filePath);
+    const dir = path.dirname(resolved);
+    try {
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+      url = `file:${resolved}`;
+    } catch {
+      url = 'file:/tmp/calyvra.db';
+      try {
+        if (!fs.existsSync('/tmp')) fs.mkdirSync('/tmp', { recursive: true });
+      } catch {
+        url = ':memory:';
+      }
     }
   }
 

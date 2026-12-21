@@ -156,8 +156,8 @@ export function StorefrontExperience({ products }: StorefrontExperienceProps) {
       homeTop = homeEl?.offsetTop ?? 0;
       const el = s0Ref.current;
       if (!el) return;
-      const idealTop = window.innerHeight * 0.43 - el.offsetHeight / 2;
-      el.style.top = `${Math.max(130, idealTop)}px`;
+      const idealTop = window.innerHeight * 0.34 - el.offsetHeight / 2;
+      el.style.top = `${Math.max(85, idealTop)}px`;
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
