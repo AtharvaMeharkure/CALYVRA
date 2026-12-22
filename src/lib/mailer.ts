@@ -20,6 +20,8 @@ function getTransporter() {
     host,
     port,
     secure: port === 465,
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
     auth: { user, pass },
   });
 }

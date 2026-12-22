@@ -14,10 +14,13 @@ export const metadata: Metadata = {
 
 export default async function OrderReceivedPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ orderNumber: string }>;
+  searchParams: Promise<{ mail?: string; mailReason?: string }>;
 }) {
   const { orderNumber } = await params;
+  const { mail, mailReason } = await searchParams;
   const normalized = orderNumber.trim().toUpperCase();
   if (!isValidOrderNumber(normalized)) notFound();
 
@@ -102,6 +105,22 @@ export default async function OrderReceivedPage({
             <span>Total Payable on Delivery</span>
             <span>{formatINR(order.total)}</span>
           </div>
+        </div>
+
+        <div className="rounded-lg border border-[#c9a04e]/30 bg-[#0c0809]/70 px-4 py-2.5 text-xs">
+          {mail === '1' ? (
+            <span className="text-[#e2bd72]">
+              Automated order email sent to store{order.customerEmail ? ` and ${order.customerEmail}` : ''}.
+            </span>
+          ) : mail === '0' ? (
+            <span className="opacity-80">
+              Order saved! Automated email was not sent ({mailReason || 'check SMTP_USER / SMTP_PASS in server environment variables'}). You can still click <b>Send via Email</b> below.
+            </span>
+          ) : (
+            <span className="opacity-80">
+              Use the buttons below to send, copy, or print your receipt.
+            </span>
+          )}
         </div>
 
         <OrderReceiptActions

@@ -83,8 +83,9 @@ export async function POST(req: NextRequest) {
     });
 
     const emailStatus = await sendOrderEmails(order).catch((err) => {
-      console.error('[CALYVRA mailer] Failed to send order emails:', err);
-      return { ownerSent: false, customerSent: false, reason: 'SMTP send error' };
+      const reason = err instanceof Error ? err.message : 'SMTP send error';
+      console.error('[CALYVRA mailer] Failed to send order emails:', reason);
+      return { ownerSent: false, customerSent: false, reason };
     });
 
     const webhookUrl = process.env.ORDER_WEBHOOK_URL?.trim();

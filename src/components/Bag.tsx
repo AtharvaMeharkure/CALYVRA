@@ -112,7 +112,13 @@ export function Bag() {
       setConfirmed(data.order);
       clearBag();
       closeBag();
-      router.push(`/order-received/${encodeURIComponent(data.order.orderNumber)}`);
+      const mailFlag = data.emailStatus?.ownerSent ? '1' : '0';
+      const mailReason = data.emailStatus?.reason
+        ? `&mailReason=${encodeURIComponent(data.emailStatus.reason)}`
+        : '';
+      router.push(
+        `/order-received/${encodeURIComponent(data.order.orderNumber)}?mail=${mailFlag}${mailReason}`
+      );
     } catch {
       setError('Network error. Please try again.');
     } finally {
