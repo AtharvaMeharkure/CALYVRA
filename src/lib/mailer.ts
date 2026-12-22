@@ -9,11 +9,11 @@ function escapeHtml(str: string): string {
 }
 
 function getTransporter() {
+  const host = process.env.SMTP_HOST?.trim();
   const user = process.env.SMTP_USER?.trim();
   const pass = process.env.SMTP_PASS?.replace(/\s+/g, '');
-  if (!user || !pass) return null;
+  if (!host || !user || !pass) return null;
 
-  const host = process.env.SMTP_HOST?.trim() || 'smtp.gmail.com';
   const port = Number(process.env.SMTP_PORT || 465);
 
   return nodemailer.createTransport({
@@ -55,7 +55,7 @@ export async function sendOrderEmails(order: OrderRecord): Promise<EmailResult> 
   const ownerEmail =
     process.env.ORDER_NOTIFY_EMAIL?.trim() ||
     process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() ||
-    'calvyrastore@gmail.com';
+    fromEmail;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'http://localhost:3000';
   const trackUrl = `${siteUrl}/track?order=${encodeURIComponent(order.orderNumber)}`;
 
